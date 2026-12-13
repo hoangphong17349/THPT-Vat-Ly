@@ -57,9 +57,9 @@
 <script id="exam-data">
 const EXAM = {
   // ---- Thông tin chung (hiện ở trang chủ và đầu các trang làm bài) ----
-  subject: "Tiếng Anh",
+  subject: "Vật lý",
   grade: "Lớp 11",
-  topics: ["ngữ pháp", "từ vựng"],
+  topics: ["từ trường", "từ thông"],
   minutes: 12,           // thời gian làm trọn bộ đề (phút)
   // randomCount: 10,    // (tuỳ chọn) số câu mỗi lượt ở chế độ ngẫu nhiên, mặc định 10
   // pickMax: 20,        // (tuỳ chọn) số câu tối đa ở chế độ tự chọn, mặc định 20
@@ -69,58 +69,42 @@ const EXAM = {
   // label: tên ngắn hiện ở thanh tiến độ | hint: gợi ý thêm sau đề (có thể để "")
   // instruction: dòng yêu cầu hiện ở đầu phần trong trang làm toàn bộ
   sections: [
-    { id: "I",  label: "Phần I – Ngữ pháp", hint: "",
-      instruction: "I. Chọn đáp án đúng nhất để hoàn thành câu." },
-    { id: "II", label: "Phần II – Từ vựng", hint: "",
-      instruction: "II. Chọn đáp án đúng nhất để hoàn thành câu." }
+    { id: "I",  label: "Phần I – Từ trường", hint: "",
+      instruction: "I. Chọn đáp án đúng nhất về từ trường." },
+    { id: "II", label: "Phần II – Từ thông", hint: "",
+      instruction: "II. Chọn đáp án đúng nhất về từ thông." }
   ],
 
   // ---- Câu hỏi: mỗi câu một dòng, số thứ tự (Question 1, 2, ...) tự đánh theo thứ tự ----
   // sec: mã phần | q: nội dung câu (có thể để "") | opts: các đáp án | ans: chữ cái đáp án đúng
   questions: [
-    // ===== PHẦN I – NGỮ PHÁP =====
-    { sec: "I", q: "Urbanization ______ significantly in many developing countries over the past two decades.", opts: ["has increased", "increased", "increases", "is increasing"], ans: "A" },  //  1
-    { sec: "I", q: "My family ______ in this bustling metropolitan city since I was a little child.", opts: ["live", "has lived", "lived", "are living"], ans: "B" },  //  2
-    { sec: "I", q: "How many modern infrastructure projects ______ the local authorities ______ so far?", opts: ["did / launch", "do / launch", "have / launched", "will / launch"], ans: "C" },  //  3
-    { sec: "I", q: "The city council ______ a series of measures to reduce traffic congestion yet.", opts: ["hasn’t implemented", "haven’t implemented", "didn’t implement", "hasn’t implementing"], ans: "A" },  //  4
-    { sec: "I", q: "This is the first time I ______ such an impressive high-rise building in downtown.", opts: ["see", "saw", "have seen", "had seen"], ans: "C" },  //  5
-    { sec: "I", q: "Scientists ______ numerous studies on the negative impacts of urban sprawl on local ecosystems so far.", opts: ["conduct", "has conducted", "have conducted", "conducted"], ans: "C" },  //  6
-    { sec: "I", q: "Mr. Pike ______ as an urban planner for twenty-five years before he retires next month.", opts: ["has worked", "worked", "works", "is working"], ans: "A" },  //  7
-    { sec: "I", q: "Rural-urban migration ______ a major social issue in our country over the last few years.", opts: ["becomes", "became", "has become", "is becoming"], ans: "C" },  //  8
-    { sec: "I", q: "Look at those huge cranes! The construction workers ______ the foundation of the new shopping mall.", opts: ["have just finished", "just finish", "finished", "are finishing"], ans: "A" },  //  9
-    { sec: "I", q: "She ______ her hometown for a modern apartment in the capital city since last summer.", opts: ["leaves", "left", "has left", "had left"], ans: "C" },  // 10
-    { sec: "I", q: "We ______ any problems with public transportation services since the new metro line opened.", opts: ["don’t have", "haven’t had", "didn’t have", "won’t have"], ans: "B" },  // 11
-    { sec: "I", q: "______ you ever ______ to an overcrowded megacity like Tokyo or Bangkok?", opts: ["Do / go", "Did / go", "Have / been", "Were / been"], ans: "C" },  // 12
-    { sec: "I", q: "The government ______ significant progress in improving sanitation systems in slums recently.", opts: ["makes", "made", "has made", "is making"], ans: "C" },  // 13
-    { sec: "I", q: "Overpopulation ______ severe housing shortages in many urban areas up to now.", opts: ["causes", "caused", "has caused", "is causing"], ans: "C" },  // 14
-    { sec: "I", q: "My uncle ______ from a small rural village to a bustling city to find a better job.", opts: ["moves", "has moved", "moving", "move"], ans: "B" },  // 15
-    { sec: "I", q: "Many historical buildings in our city ______ down to make way for modern skyscrapers recently.", opts: ["have been torn", "were torn", "are torn", "had been torn"], ans: "A" },  // 16
-    { sec: "I", q: "How long ______ you ______ in this densely populated neighborhood, Nam?", opts: ["do / live", "did / live", "have / lived", "are / living"], ans: "C" },  // 17
-    { sec: "I", q: "The number of urban dwellers ______ sharply over the past decade due to better job opportunities.", opts: ["rises", "rose", "has risen", "is rising"], ans: "C" },  // 18
-    { sec: "I", q: "We ______ all the preparations for the class presentation on urbanisation yet.", opts: ["haven’t finished", "hasn’t finished", "didn’t finish", "don’t finish"], ans: "A" },  // 19
-    { sec: "I", q: "It is the most modern public transport system that I ______ ever ______.", opts: ["have / experienced", "had / experienced", "experience", "experienced"], ans: "A" },  // 20
-    { sec: "I", q: "Industrial zones ______ thousands of migrant workers from rural areas over the past few years.", opts: ["attract", "attracted", "have attracted", "are attracting"], ans: "C" },  // 21
-    { sec: "I", q: "The local authorities ______ any effective solutions to solve the traffic jam problem yet.", opts: ["don’t find", "didn’t find", "haven’t found", "hasn’t found"], ans: "C" },  // 22
-    { sec: "I", q: "My parents ______ in this urban area since they got married in 2005.", opts: ["live", "lived", "have lived", "are living"], ans: "C" },  // 23
-    { sec: "I", q: "______ the city planners ______ the new urban development master plan yet?", opts: ["Did / announce", "Have / announced", "Do / announce", "Will / announce"], ans: "B" },  // 24
-    { sec: "I", q: "Many green spaces in the city center ______ into concrete parking lots over the last decade.", opts: ["are turned", "turned", "have been turned", "were turning"], ans: "C" },  // 25
-    { sec: "I", q: "She ______ three articles about sustainable urban development this month.", opts: ["writes", "wrote", "has written", "is writing"], ans: "C" },  // 26
-    { sec: "I", q: "Informal settlements ______ a major challenge for city administrators for decades.", opts: ["are", "were", "have been", "will be"], ans: "C" },  // 27
-    { sec: "I", q: "The cost of living in big cities ______ dramatically since the economic boom.", opts: ["increases", "increased", "has increased", "is increasing"], ans: "C" },  // 28
-    { sec: "I", q: "You ______ your project on urban migration yet, have you?", opts: ["finish", "finished", "have finished", "haven’t finished"], ans: "D" },  // 29
-    { sec: "I", q: "This is the second time our city ______ severe floods after heavy rains.", opts: ["experiences", "experienced", "has experienced", "had experienced"], ans: "C" },  // 30
+    // ===== PHẦN I – TỪ TRƯỜNG =====
+    { sec: "I", q: "Cho hai dây dẫn đặt gần nhau và song song với nhau. Khi có hai dòng điện cùng chiều chạy qua thì 2 dây dẫn", opts: ["hút nhau", "đẩy nhau", "không tương tác", "đều dao động"], ans: "A" },
+    { sec: "I", q: "Từ trường là dạng vật chất tồn tại trong không gian và", opts: ["tác dụng lực hút lên các vật", "tác dụng lực điện lên điện tích", "tác dụng lực từ lên nam châm và dòng điện", "tác dụng lực đẩy lên các vật đặt trong nó"], ans: "C" },
+    { sec: "I", q: "Các đường sức từ là các đường cong vẽ trong không gian có từ trường sao cho", opts: ["pháp tuyến tại mọi điểm trùng với hướng của từ trường tại điểm đó", "tiếp tuyến tại mọi điểm trùng với hướng của từ trường tại điểm đó", "pháp tuyến tại mỗi điểm tạo với hướng của từ trường một góc không đổi", "tiếp tuyến tại mọi điểm tạo với hướng của từ trường một góc không đổi"], ans: "B" },
+    { sec: "I", q: "Từ trường đều là từ trường mà các đường sức từ là các đường", opts: ["thẳng", "song song", "thẳng song song", "thẳng song song và cách đều nhau"], ans: "D" },
+    { sec: "I", q: "Trong từ trường, cảm ứng từ tại một điểm", opts: ["nằm theo hướng của lực từ", "ngược hướng với đường sức từ", "nằm theo hướng của đường sức từ", "ngược hướng với lực từ"], ans: "C" },
+    { sec: "I", q: "Từ trường là dạng vật chất tồn tại trong không gian và tác dụng", opts: ["lực hút lên các vật đặt trong nó", "lực điện lên điện tích đặt trong nó", "lực từ lên nam châm và dòng điện đặt trong nó", "lực đẩy lên các vật đặt trong nó"], ans: "C" },
+    { sec: "I", q: "Để xác định 1 điểm trong không gian có từ trường hay không, ta đặt tại nó một", opts: ["điện tích", "kim nam châm", "sợi dây dẫn", "sợi dây tơ"], ans: "B" },
+    { sec: "I", q: "Dây dẫn mang dòng điện không tương tác với", opts: ["các điện tích đang chuyển động", "nam châm đứng yên", "các điện tích đứng yên", "nam châm đang chuyển động"], ans: "C" },
+    { sec: "I", q: "Đặt một kim nam châm nhỏ trên mặt phẳng vuông góc với một dòng điện thẳng. Khi cân bằng, kim nam châm đó sẽ nằm theo hướng", opts: ["song song với dòng điện", "cắt dòng điện", "theo hướng một đường sức từ của dòng điện thẳng", "theo hướng vuông góc với một đường sức từ của dòng điện thẳng"], ans: "C" },
+    { sec: "I", q: "Từ trường của một nam châm giống từ trường được tạo bởi", opts: ["một dây dẫn thẳng có dòng điện chạy qua", "một ống dây có dòng điện chạy qua", "một nam châm hình móng ngựa", "một vòng dây tròn có dòng điện chạy qua"], ans: "B" },
+    { sec: "I", q: "Từ phổ là", opts: ["hình ảnh của các đường mạt sắt cho ta hình ảnh của các đường sức từ của từ trường", "hình ảnh tương tác của hai nam châm với nhau", "hình ảnh tương tác giữa dòng điện và nam châm", "hình ảnh tương tác của hai dòng điện chạy trong hai dây dẫn thẳng song song"], ans: "A" },
+    { sec: "I", q: "Trong từ trường, cảm ứng từ tại một điểm", opts: ["nằm theo hướng của lực từ", "ngược hướng với đường sức từ", "nằm theo hướng của đường sức từ", "ngược hướng với lực từ"], ans: "C" },
+    { sec: "I", q: "Các đường sức từ của dòng điện chạy qua dây dẫn thẳng dài có dạng là các đường", opts: ["thẳng vuông góc với dòng điện", "tròn đồng tâm vuông góc với dòng điện", "tròn đồng tâm vuông góc với dòng điện, có tâm nằm trên dòng điện", "tròn vuông góc với dòng điện"], ans: "C" },
+    { sec: "I", q: "Các đường sức từ trường bên trong ống dây mang dòng điện có dạng", opts: ["là các đường tròn và là từ trường đều", "là các đường thẳng vuông góc với trục ống cách đều nhau, là từ trường đều", "là các đường thẳng song song với trục ống cách đều nhau, là từ trường đều", "các đường xoắn ốc, là từ trường đều"], ans: "C" },
 
-    // ===== PHẦN II – TỪ VỰNG =====
-    { sec: "II", q: "The rapid growth of cities often leads to the expansion of ______, where poor people live in temporary and poorly built houses.", opts: ["skyscrapers", "slums", "suburbs", "infrastructure"], ans: "B" },  // 31
-    { sec: "II", q: "Many people move from rural areas to big cities in search of better ______ opportunities and higher incomes.", opts: ["employment", "environment", "entertainment", "education"], ans: "A" },  // 32
-    { sec: "II", q: "Living in a(n) ______ area means you have easy access to modern facilities like hospitals, shopping malls, and cinemas.", opts: ["rural", "urban", "agricultural", "suburban"], ans: "B" },  // 33
-    { sec: "II", q: "The city is investing heavily in upgrading its public ______ systems, including buses, trains, and metro lines.", opts: ["infrastructure", "structure", "agriculture", "architecture"], ans: "A" },  // 34
-    { sec: "II", q: "Due to the massive influx of migrants, the city has become extremely ______ with traffic jams occurring every day.", opts: ["rural", "overcrowded", "spacious", "peaceful"], ans: "B" },  // 35
-    { sec: "II", q: "Many young professionals prefer living in high-rise ______ in the city center for convenience.", opts: ["buildings", "cottage", "farmhouse", "cabin"], ans: "A" },  // 36
-    { sec: "II", q: "The local government is trying to transform the city into a smart and ______ urban area with lots of green parks.", opts: ["sustainable", "industrial", "congested", "polluted"], ans: "A" },  // 37
-    { sec: "II", q: "Traffic ______ during rush hours is one of the most annoying problems for daily commuters in megacities.", opts: ["pollution", "congestion", "population", "migration"], ans: "B" },  // 38
-    { sec: "II", q: "People living in the ______ often enjoy a quieter lifestyle with cleaner air compared to city dwellers.", opts: ["metropolis", "downtown", "countryside", "capital"], ans: "C" },  // 39
-    { sec: "II", q: "Urban ______ refers to the uncontrolled spread of urban developments into neighboring rural areas.", opts: ["migration", "sprawl", "planning", "development"], ans: "B" },  // 40
+    // ===== PHẦN II – TỪ THÔNG =====
+    { sec: "II", q: "Từ thông qua một mạch kín được xác định bằng công thức", opts: ["Phi = B.S.sin(alpha)", "Phi = B.S.cos(alpha)", "Phi = B.S.tan(alpha)", "Phi = B.S"], ans: "B" },
+    { sec: "II", q: "Đơn vị của từ thông là", opts: ["Tesla (T)", "Ampe (A)", "Weber (Wb)", "Volt (V)"], ans: "C" },
+    { sec: "II", q: "Phát biểu nào sau đây không đúng khi nói về từ thông?", opts: ["Biểu thức định nghĩa của từ thông là Phi = B.S.cos(alpha)", "Đơn vị của từ thông là Weber", "Từ thông là một đại lượng đại số", "Từ thông là một đại lượng có hướng"], ans: "D" },
+    { sec: "II", q: "Từ thông phụ thuộc vào", opts: ["điện trở suất dây dẫn làm khung", "đường kính dây dẫn làm khung", "hình dạng và kích thước của khung dây dẫn", "điện trở của dây dẫn"], ans: "C" },
+    { sec: "II", q: "Từ thông qua một diện tích S không phụ thuộc vào", opts: ["độ lớn cảm ứng từ", "diện tích đang xét", "góc tạo bởi pháp tuyến và véc tơ cảm ứng từ", "nhiệt độ môi trường"], ans: "D" },
+    { sec: "II", q: "Cho vector pháp tuyến của diện tích vuông góc với các đường sức từ thì khi độ lớn cảm ứng từ tăng 2 lần, từ thông sẽ", opts: ["bằng 0", "tăng 2 lần", "tăng 4 lần", "giảm 2 lần"], ans: "A" },
+    { sec: "II", q: "1 Weber bằng", opts: ["1 T.m^2", "1 T/m", "1 T.m", "1 T/m^2"], ans: "A" },
+    { sec: "II", q: "Từ thông qua một mạch kín không đổi khi", opts: ["thay đổi tiết diện của dây dẫn", "thay đổi từ trường qua mạch kín", "cho mạch kín di chuyển lại gần nam châm", "quay khung dây trong mặt phẳng vuông góc với trục nam châm"], ans: "A" },
+    { sec: "II", q: "Vector pháp tuyến của diện tích S là vector", opts: ["có độ lớn bằng 1 đơn vị và có phương vuông góc với diện tích đã cho", "có độ lớn bằng 1 đơn vị và song song với diện tích đã cho", "có độ lớn bằng 1 đơn vị và tạo với diện tích đã cho một góc không đổi", "có độ lớn bằng hằng số và tạo với diện tích đã cho một góc không đổi"], ans: "A" },
+    { sec: "II", q: "Từ thông qua khung dây có diện tích S đặt trong từ trường đều đạt giá trị cực đại khi các đường sức từ hợp với mặt phẳng khung dây một góc", opts: ["90 độ", "0 độ", "180 độ", "45 độ"], ans: "A" }
   ]
 };
 </script>
