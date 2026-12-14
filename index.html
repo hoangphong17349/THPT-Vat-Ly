@@ -335,6 +335,48 @@
 
     .card:hover .card-arrow { transform: translate(3px, -3px); }
 
+    /* Giao diện gọn hơn để các lựa chọn không chiếm quá nhiều chiều cao */
+    .wrapper { max-width: 1000px; gap: 1.8rem; }
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .cards > .card,
+    .cards > .card:nth-child(n+4) { grid-column: span 1; }
+    .card {
+      padding: 1.35rem 1.25rem 1.25rem;
+      gap: 0.7rem;
+      border-radius: 16px;
+    }
+    .card-icon { font-size: 1.7rem; }
+    .card-tag { font-size: 0.6rem; letter-spacing: 1.4px; padding: 2px 8px; }
+    .card-title { font-size: 1.45rem; line-height: 1.1; }
+    .card-desc { font-size: 0.78rem; line-height: 1.45; }
+    .card-meta { gap: 0.75rem; margin-top: 0.15rem; }
+    .meta-num { font-size: 1.25rem; }
+    .meta-lbl { font-size: 0.65rem; }
+    .card-arrow { width: 30px; height: 30px; bottom: 1rem; right: 1rem; }
+
+    @media (max-width: 900px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 1rem 0.75rem; }
+      .wrapper { gap: 1.25rem; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+      .hero-desc { font-size: 0.86rem; }
+      h1 { font-size: clamp(2.5rem, 12vw, 3.5rem); }
+      .card { min-height: 145px; padding: 0.9rem 0.8rem; gap: 0.55rem; }
+      .card-icon { font-size: 1.45rem; }
+      .card-title { font-size: 1.2rem; }
+      .card-desc { display: none; }
+      .card-meta { gap: 0.55rem; margin-top: auto; padding-right: 1.6rem; }
+      .meta-num { font-size: 1.1rem; }
+      .meta-lbl { font-size: 0.58rem; }
+      .card-arrow { top: 0.7rem; right: 0.7rem; bottom: auto; width: 25px; height: 25px; }
+    }
+
     footer {
       color: var(--muted);
       font-size: 0.78rem;
